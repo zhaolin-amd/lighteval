@@ -21889,3 +21889,53 @@ xwinograd_zh_lighteval = LightevalTaskConfig(
     trust_dataset=True,
     version=0,
 )
+aime24_single = LightevalTaskConfig(
+    name="aime24_single",
+    suite=["custom"],
+    prompt_function=prompt.aime_prompt_fn,
+    hf_repo="HuggingFaceH4/aime_2024",
+    hf_subset="default",
+    hf_avail_splits=["train"],
+    evaluation_splits=["train"],
+    few_shots_split=None,
+    few_shots_select=None,
+    generation_size=32768,
+    metric=[
+        Metrics.math_pass_at_1_1n,
+    ],
+    version=2,
+)
+gpqa_diamond_instruct_lighteval_single = LightevalTaskConfig(
+    name="gpqa:diamond_single",
+    suite=["custom"],
+    prompt_function=prompt.gpqa_instruct,
+    hf_repo="Idavidrein/gpqa",
+    hf_subset="gpqa_diamond",
+    hf_avail_splits=["train"],
+    evaluation_splits=["train"],
+    few_shots_split=None,
+    few_shots_select=None,
+    generation_size=32768,  # needed for reasoning models like R1
+    metric=[
+        Metrics.gpqa_instruct_pass_at_1_1n,
+    ],
+    stop_sequence=[],  # no stop sequence, will use eos token
+    trust_dataset=True,
+    version=1,
+)
+math_500_single = LightevalTaskConfig(
+    name="math_500_single",
+    suite=["custom"],
+    prompt_function=prompt.math_500,
+    hf_repo="HuggingFaceH4/MATH-500",
+    hf_subset="default",
+    hf_avail_splits=["test"],
+    evaluation_splits=["test"],
+    few_shots_split=None,
+    few_shots_select=None,
+    generation_size=32768,
+    metric=[
+        Metrics.math_pass_at_1_1n,
+    ],
+    version=2,
+)
